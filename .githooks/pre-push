@@ -1,0 +1,57 @@
+#!/bin/sh
+# main'e push'tan önce CI'nin bloklayıcı kapılarını yerelde çalıştırır.
+#
+# NEDEN: repo ücretsiz planda özel olduğu için GitHub dal koruması ve ruleset
+# API'si 403 döner (bkz. .github/workflows/ci.yml). CI main'e push'ta çalışır
+# ama sonucu olaydan SONRA raporlar; girişi durduramaz. Bu kanca o boşluğu
+# yerelde kapatır.
+#
+# SINIRI: `git push --no-verify` ile atlanabilir ve klonla taşınmaz. Sunucu
+# tarafı korumanın eşdeğeri DEĞİLDİR, hafifletmedir. Gerçek koruma için
+# GitHub Pro + required status check gerekir.
+set -e
+
+PROTECTED_REF="refs/heads/main"
+should_run=0
+
+# stdin: <yerel ref> <yerel sha> <uzak ref> <uzak sha>
+while read -r _local_ref local_sha remote_ref _remote_sha; do
+  [ "$remote_ref" = "$PROTECTED_REF" ] || continue
+  # 0{40} yerel sha = dal silme; denetlenecek ağaç yok.
+  case "$local_sha" in *[!0]*) should_run=1 ;; esac
+done
+
+[ "$should_run" -eq 1 ] || exit 0
+
+echo "pre-push: main hedefleniyor — CI kapıları yerelde çalıştırılıyor."
+
+fail() {
+  echo ""
+  echo "⛔ pre-push: '$1' kırmızı. main'e push iptal edildi."
+  echo "   Düzelt ve tekrar dene. Bilerek atlamak için: git push --no-verify"
+  exit 1
+}
+
+run() {
+  label="$1"
+  shift
+  echo ""
+  echo "--- $label"
+  "$@" || fail "$label"
+}
+
+command -v pnpm >/dev/null 2>&1 || {
+  echo "⛔ pre-push: pnpm bulunamadı; kapılar çalıştırılamadı."
+  exit 1
+}
+
+# CI'daki verify işiyle aynı sıra: prisma generate olmadan apps/api typecheck edilemez.
+run "prisma generate" pnpm --filter @tokengate/api exec prisma generate
+run "check:overrides" pnpm check:overrides
+run "typecheck"       pnpm -r typecheck
+run "test"            pnpm -r test
+# CI'da moderate bilgi amaçlı, high/critical bloklayıcı. Aynı eşik burada da.
+run "audit (high)"    pnpm audit --audit-level high
+
+echo ""
+echo "✅ pre-push: tüm kapılar yeşil. main'e push sürüyor."

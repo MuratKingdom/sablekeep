@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TokenGate ağ güvenliği.
+     base-config cleartextTrafficPermitted="false": cleartext (http/ws) OS seviyesinde engellenir.
+
+     ÖNEMLİ / DÜRÜSTLÜK: Bu dosya YALNIZ platform/native ağ yığınını (WebView, DownloadManager,
+     native HttpsURLConnection) yönetir. Flutter'ın REST (`package:http`) ve WS
+     (`package:web_socket_channel`) trafiği `dart:io` HttpClient/Socket üzerinden gider ve bu
+     network_security_config'i BYPASS eder — dolayısıyla cleartext bloğu Dart trafiğini kapsamaz
+     ve buradan cert pinning uygulanamaz.
+
+     TLS cert pinning DART KATMANINDA yapılır: bkz. lib/core/api/http_rest_transport.dart
+     (`HttpRestTransport.pinned`) ve lib/core/ws/ws_channel_transport.dart (pinning TODO hook).
+     AppConfig ayrıca https/wss şemasını zorunlu kılar (uygulama seviyesi ikinci savunma). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

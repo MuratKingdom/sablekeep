@@ -1,0 +1,15 @@
+# TokenGate — release imzalama yapılandırması ŞABLONU (Faz 6.11).
+#
+# Bu dosyayı ELLE doldurmak yerine ÖNERİLEN yol:
+#   pwsh -File scripts/create_release_keystore.ps1
+# Script keystore'u üretir VE key.properties'i parola log'a düşmeden yazar.
+#
+# Elle yapacaksanız: bu dosyayı `android/key.properties` olarak kopyalayıp
+# gerçek değerlerle doldurun. GERÇEK key.properties ve *.jks ASLA commitlenmez
+# (android/.gitignore engeller). Parolayı hiçbir rapora/loga yazmayın.
+
+storePassword=__KEYSTORE_PAROLASI__
+keyPassword=__ANAHTAR_PAROLASI__
+keyAlias=tokengate
+# storeFile: android/ dizinine göre. Faz 6.11 temiz keystore adı:
+storeFile=tokengate-customer-pilot.jks

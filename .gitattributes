@@ -1,0 +1,8 @@
+# Kabuk kancaları her platformda LF ile checkout edilmeli.
+# core.autocrlf=true olan Windows klonlarında CRLF ile yazılırlarsa
+# Linux/macOS tarafında (dash/bash) "" satır sonu hataya yol açar.
+.githooks/** text eol=lf
+*.sh text eol=lf
+# Sunucuda bash tarafından `source` edilen yapılandırma şablonları da LF olmalı:
+# CRLF ile gelirse her değerin sonuna \r eklenir ve SMTP girişi sessizce bozulur.
+infra/**/*.conf.example text eol=lf

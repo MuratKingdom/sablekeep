@@ -1,0 +1,77 @@
+name: Mobile CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: mobile-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: analyze + test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    defaults:
+      run:
+        working-directory: apps/mobile
+
+    steps:
+      - uses: actions/checkout@v5
+
+      # Sürüm SABİTLENDİ, "stable" kanalına bırakılmadı. Sebebi tipografi:
+      # metin ölçüleri Flutter sürümüne göre değişebiliyor ve bu depoda
+      # ölçüler doğrudan düzen taşmasına dönüşüyor (bkz. #11). Kanal boyunca
+      # kayan bir sürüm, kimsenin değiştirmediği bir günde CI'yı kırar.
+      # pubspec.lock `flutter >=3.38.4` / `dart >=3.11.0` istiyor; 3.47.4
+      # üzerinde 309 testin tamamı doğrulandı.
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.47.4
+          channel: stable
+          cache: true
+
+      # `--enforce-lockfile` (pnpm'deki --frozen-lockfile karşılığı) BİLEREK
+      # kullanılmıyor: bugün başarısız oluyor — "Unable to satisfy
+      # `pubspec.yaml` using `pubspec.lock`", 4 bağımlılık değişmek istiyor.
+      # Yani commit'li lockfile kısıtlara göre bayat. Katı moda geçmek için
+      # önce `flutter pub get` çıktısının commit edilmesi gerekiyor; bu,
+      # hangi Flutter sürümüyle kilitlendiği kararını gerektirdiği için
+      # bu workflow'un kapsamı dışında bırakıldı.
+      - name: Install
+        run: flutter pub get
+
+      - name: Analyze
+        run: flutter analyze
+
+      # `--exclude-tags screenshot`: @Tags(['screenshot']) etiketli 5 dosya bir
+      # KARŞILAŞTIRMA kapısı değil, bir ÜRETİM harness'ı — hiçbir şey assert
+      # etmiyor, docs/screenshots/ altındaki 56 commit'li PNG'yi yeniden
+      # yazıyor. CI kapısında koşmaları iki şeye yol açardı: izlenen dosyaları
+      # kirletmek ve kapıya hiçbir doğrulama değeri katmamak. Ekran görüntüsü
+      # üretimi bilinçli/elle bir adım olarak kalıyor (`flutter test` tam
+      # haliyle, geliştirici makinesinde).
+      #
+      # Ölçüldü: 258 test geçiyor, koşu öncesi/sonrası `git status` temiz.
+      - name: Test
+        run: flutter test --exclude-tags screenshot
+
+# KAPSAM DIŞI BIRAKILAN KAPILAR — ikisi de bilinçli, gerekçeleriyle:
+#
+# 1. `dart format --set-exit-if-changed`: bu depo dart format'ın varsayılan
+#    80 kolon stilini kullanmıyor. Ölçüldü: 111 dosyanın 96'sı "changed"
+#    raporlanıyor. Kapı olarak eklenirse neredeyse tüm kod tabanı kırmızı
+#    olurdu. Biçim konvansiyonu bir ürün kararı; önce o verilmeli.
+#
+# 2. Çalışma alanı temizliği kontrolü (`git diff --exit-code`): `flutter pub
+#    get` analysis_options.yaml'a kendiliğinden bir `exclude:` bloğu ekliyor,
+#    dolayısıyla kurulumdan sonra ağaç zaten kirli. Kontrol yanlış pozitif
+#    verirdi.

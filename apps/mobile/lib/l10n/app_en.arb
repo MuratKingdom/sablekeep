@@ -1,0 +1,773 @@
+{
+  "@@locale": "en",
+  "appTagline": "Private, end-to-end encrypted rooms",
+  "@appTagline": {
+    "description": "Home screen subtitle under the app name. Do not claim 'no trace'."
+  },
+  "homeSectionSession": "Secure session",
+  "homeCreateTitle": "Create a private room",
+  "homeCreateSubtitle": "Open an end-to-end encrypted room. You choose how many people can join and get an invite code to share.",
+  "homeJoinTitle": "Join with an invite code",
+  "homeJoinSubtitle": "Enter the invite code the room owner shared with you.",
+  "homeHonestyNote": "The server cannot see content: messages are encrypted on your device, and the data the app controls is wiped when the room closes.",
+  "@homeHonestyNote": {
+    "description": "Honesty line (PRODUCT_BRIEF §4). Must not promise 'no trace' or that recording is impossible."
+  },
+  "commonCancel": "Cancel",
+  "commonBackHome": "Back to home",
+  "commonSafetyNumber": "Safety number",
+  "commonPendingApprovals": "Awaiting approval",
+  "commonRoomCreated": "Room created",
+  "commonMemberLabel": "Member {id}",
+  "@commonMemberLabel": {
+    "description": "Short, non-identifying label for a room member (first 4 chars of an internal id).",
+    "placeholders": {
+      "id": {
+        "type": "String"
+      }
+    }
+  },
+  "badgeLocalPilot": "LOCAL PILOT · not production",
+  "badgeLive": "LIVE · {host}",
+  "@badgeLive": {
+    "placeholders": {
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "badgeDemo": "DEMO MODE · no backend connected",
+  "closeRoomTitle": "Close the room?",
+  "closeRoomBody": "The room closes for everyone and its data is deleted from the server. This can't be undone.",
+  "closeRoomButton": "Close room",
+  "sessionTitle": "Session",
+  "sessionErrorNote": "Sessions in private rooms don't persist; content isn't stored.",
+  "@sessionErrorNote": {
+    "description": "Honesty line on the error screen. Do not claim 'no trace'."
+  },
+  "errorInvalidToken": "This invite code is invalid, already used, or revoked. Ask the room owner for a new invite.",
+  "@errorInvalidToken": {
+    "description": "Tokens have no expiry; never say 'expired'."
+  },
+  "errorAuthFailed": "Couldn't verify the session. Please try again.",
+  "errorRateLimited": "Too many attempts. Try again in a moment.",
+  "errorServer": "Couldn't reach the server. Check your connection.",
+  "errorConnectionLost": "Connection lost. Private rooms don't hold messages for later; start a new session.",
+  "errorPeerOffline": "The other person is offline. Messages aren't stored; try again.",
+  "errorKeyExchangeFailed": "Couldn't set up the secure connection. Start a new session.",
+  "errorRoomClosed": "The room was closed.",
+  "errorGeneric": "Something went wrong. Please try again.",
+  "errorWidgetMessage": "This screen couldn't be displayed. Go back and try again.",
+  "errorWaitingListFull": "This room's waiting list is full. Try again later or ask the room owner.",
+  "errorRoomFull": "This room is full.",
+  "errorRoomNotFound": "This room no longer exists.",
+  "errorMediaQuota": "This room has reached its media limit. Wait for older items to expire.",
+  "notifyCallChannelName": "Incoming call",
+  "notifyCallChannelDescription": "Alerts for incoming calls while the app is in the background",
+  "notifyMessageChannelName": "New message",
+  "notifyMessageChannelDescription": "Alerts for new messages while the app is in the background",
+  "notifyNewMessage": "You have a new message",
+  "notifyKeepAlive": "Secure session open",
+  "notifyKeepAliveChannel": "Session",
+  "@notifyNewMessage": {
+    "description": "Lock-screen notification body. Must stay neutral: no content, sender or room."
+  },
+  "lobbyTitleOwner": "Your room is ready",
+  "lobbyTitleGuest": "Waiting room",
+  "lobbyInviteHeading": "Invite your guest",
+  "lobbyInviteSingleUse": "Share this invite code with your guest. It works once, so only one person can join.",
+  "lobbyInviteGroup": "Share this invite code with your guests. The room holds {maxMembers} people; the invite closes once it's full.",
+  "@lobbyInviteGroup": {
+    "placeholders": {
+      "maxMembers": {
+        "type": "int"
+      }
+    }
+  },
+  "lobbyHintOwner": "The secure session starts once your guest enters the code and you approve them.",
+  "lobbyHintGuest": "The secure session starts automatically once the room owner approves you.",
+  "lobbyStatusWaitingGuest": "Waiting for guest…",
+  "lobbyStatusJoining": "Joining the room…",
+  "lobbyStatusWaitingOwner": "Waiting for the room owner's approval…",
+  "lobbyStatusConnecting": "Establishing a secure connection…",
+  "lobbyStatusExchangingKeys": "Securing the connection…",
+  "lobbyStatusPreparing": "Preparing…",
+  "lobbyStepTokenReady": "Invite code ready",
+  "lobbyStepWaitingGuest": "Waiting for guest",
+  "lobbyStepWaitingGuestDetail": "You approve whoever enters the code",
+  "lobbyStepSecureSession": "Secure session",
+  "lobbyStepKeyExchange": "End-to-end encryption starts",
+  "lobbyStepTokenVerified": "Invite code accepted",
+  "lobbyStepApiApproved": "Your code is valid",
+  "lobbyStepAwaitingApproval": "Awaiting approval",
+  "lobbyStepOwnerReviewing": "The room owner is reviewing",
+  "lobbyTokenLabel": "Invite code",
+  "lobbyCopy": "Copy",
+  "lobbyTokenCopied": "Invite code copied",
+  "lobbyTokenNote": "Only people you approve can join.",
+  "lobbyShare": "Share invite",
+  "lobbyShareMessage": "Join my private room on Sablekeep:\n{link}\n\nIf the link doesn't open, enter this invite code in the app: {code}",
+  "@lobbyShareMessage": {
+    "description": "Text sent via the OS share sheet. No claims beyond 'private room'.",
+    "placeholders": {
+      "link": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "lobbyShareSubject": "Sablekeep invite",
+  "waitingApprovalPending": "Awaiting approval…",
+  "waitingApproved": "Approved",
+  "waitingRejected": "Rejected",
+  "createRoomTitle": "Private room",
+  "createRoomIntro": "An end-to-end encrypted room for sensitive conversations, designed to leave as little behind as possible. The server can't read what you send.",
+  "@createRoomIntro": {
+    "description": "Honesty: 'minimize', never 'no trace'."
+  },
+  "createRoomFeatureE2eeTitle": "End-to-end encryption",
+  "createRoomFeatureE2eeDetail": "Keys stay on your devices; the server only passes along messages it can't read.",
+  "createRoomFeatureEphemeralTitle": "Ephemeral messages",
+  "@createRoomFeatureEphemeralTitle": {
+    "description": "Replaces the former 'leaves no trace' claim (forbidden by the honesty line)."
+  },
+  "createRoomFeatureEphemeralDetail": "Messages aren't held for later; they're cleared when the last person leaves.",
+  "createRoomFeatureApprovalTitle": "Approved invites",
+  "createRoomFeatureApprovalDetail": "Everyone who joins needs your approval; the invite closes once the room is full.",
+  "createRoomSectionMembers": "Number of people",
+  "createRoomMembersQuestion": "How many people will join?",
+  "createRoomMembersHelp": "Total including you, up to 100. The invite closes once the room is full. When you (the owner) leave or the last person leaves, the room closes and its data is cleared.",
+  "createRoomMembersHint": "e.g. 2",
+  "createRoomMembersError": "Enter at least {min} people (including you).",
+  "@createRoomMembersError": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "createRoomSectionMessages": "Messages",
+  "createRoomTimedMessages": "Disappearing messages",
+  "createRoomTimedMessagesDetail": "Messages are removed from both devices after this time.",
+  "createRoomTtlOff": "Off",
+  "createRoomTtlSeconds": "{seconds} s",
+  "@createRoomTtlSeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "createRoomTtlMinutes": "{minutes} min",
+  "@createRoomTtlMinutes": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "createRoomCaptureNote": "Screenshot protection blocks or blacks out captures on supported devices. It can't stop someone filming the screen with another device.",
+  "@createRoomCaptureNote": {
+    "description": "Honesty line: protection is device-dependent; never claim screenshots are impossible."
+  },
+  "createRoomButton": "Create room",
+  "createRoomTokenShownOnce": "The invite code is shown only once.",
+  "createRoomTokenLabel": "Invite code (shown once)",
+  "createRoomTokenNote": "Your invite code is only used to let people into this room.",
+  "chatRoomTitle": "Private room",
+  "chatE2eeSubtitle": "end-to-end encrypted",
+  "chatVoiceCall": "Voice call",
+  "chatVideoCall": "Video call",
+  "chatBannerBlocked": "Compare the safety number again before sending.",
+  "chatBannerActive": "End-to-end encryption on • screenshot protection on supported devices",
+  "@chatBannerActive": {
+    "description": "Honesty: screenshot protection only works on supported devices."
+  },
+  "chatSendBlocked": "Sending is paused until you verify the security key again.",
+  "chatTrustUnverified": "Unverified secure session",
+  "chatTrustVerified": "Verified secure session",
+  "chatTrustChanged": "Security key changed",
+  "chatTrustVerifiedShort": "Verified",
+  "chatViewSafetyNumber": "View safety number",
+  "chatMediaEncrypted": "encrypted",
+  "chatMediaViewOnceMeta": "{mimeType} • view once",
+  "@chatMediaViewOnceMeta": {
+    "placeholders": {
+      "mimeType": {
+        "type": "String"
+      }
+    }
+  },
+  "chatMediaOpen": "Open",
+  "chatMediaSending": "Sending…",
+  "chatMediaSent": "Sent • view once",
+  "chatMediaOpened": "Viewed",
+  "chatMediaFailed": "Couldn't send",
+  "chatMsgSending": "Sending…",
+  "@chatMsgSending": {
+    "description": "Accessibility label for an outgoing message that is waiting for the server's delivery confirmation."
+  },
+  "chatMsgDelivered": "Delivered",
+  "@chatMsgDelivered": {
+    "description": "Outgoing message reached the other person's device while it was online. NOT 'read' — never imply the message was read."
+  },
+  "chatMsgDeliveredTo": "Delivered to {count}",
+  "@chatMsgDeliveredTo": {
+    "description": "Group room: number of online devices the message was handed to. Not 'read'.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "chatMsgNotDelivered": "Not delivered",
+  "@chatMsgNotDelivered": {
+    "description": "Accessibility label for the error icon on an outgoing message that was not delivered."
+  },
+  "chatMsgNotDeliveredRetry": "Not delivered · Tap to retry",
+  "@chatMsgNotDeliveredRetry": {
+    "description": "Shown under an outgoing message that failed (timeout / connection). Tapping the bubble resends it."
+  },
+  "chatMsgFailedOffline": "Not delivered — nobody else is online. Messages aren't stored, so try again when they're back.",
+  "@chatMsgFailedOffline": {
+    "description": "Shown under an outgoing message when the server reports no other member was online. Honest: messages are not queued or stored."
+  },
+  "chatMsgTapToRetry": "Tap to retry",
+  "chatMsgRetryHint": "retry sending",
+  "@chatMsgRetryHint": {
+    "description": "Screen reader tap hint on a failed message bubble."
+  },
+  "chatSendNotConnected": "Not connected right now, so this wasn't sent. Your text is still in the box.",
+  "@chatSendNotConnected": {
+    "description": "Snackbar when the user taps send but there is no live secure session; the composer keeps the text."
+  },
+  "chatEmptyTitle": "Secure room ready",
+  "chatEmptyBody": "Messages in this room are end-to-end encrypted and aren't stored on the server. Write the first message to get started.",
+  "composerAttach": "Send view-once media",
+  "composerHint": "Write a secure message…",
+  "composerHonesty": "Messages are only shown on these devices; on supported devices, screenshots are blocked or blacked out.",
+  "@composerHonesty": {
+    "description": "Honesty line: blocking depends on the device; never claim screenshots are impossible."
+  },
+  "mediaViewOnce": "View-once media",
+  "mediaProtectedStamp": "Protected",
+  "mediaProtectedTitle": "Content protected",
+  "mediaProtectedBody": "The single view has been used, or a capture attempt was detected.",
+  "mediaPlaceholder": "view-once media",
+  "mediaRemainingOne": "1 LEFT",
+  "mediaDecodeFailed": "Couldn't decode the image",
+  "callPeerFallback": "Participant",
+  "callTheOtherPerson": "The other person",
+  "callUnverifiedEnded": "The call failed security verification and was ended. Compare your safety number with the other person.",
+  "@callUnverifiedEnded": {
+    "description": "Shown when call authentication fails (possible MITM). Must point to safety-number comparison, not 'try again'."
+  },
+  "callDeclined": "Call declined",
+  "callTurnRequired": "Calls need a TURN server (not configured)",
+  "callConnectFailed": "Couldn't connect the call",
+  "callBusy": "Call is full — the {limit}-person limit has been reached",
+  "@callBusy": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "callEnded": "Call ended",
+  "callRoomOverLimitVoice": "There are {count} people in the room; at most {limit} can join a voice call. Anyone after that gets a \"busy\" reply.",
+  "@callRoomOverLimitVoice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "callRoomOverLimitVideo": "There are {count} people in the room; at most {limit} can join a video call. Anyone after that gets a \"busy\" reply.",
+  "@callRoomOverLimitVideo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "callCapacityVoice": "Voice call {count}/{limit}",
+  "@callCapacityVoice": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "callCapacityVideo": "Video call {count}/{limit}",
+  "@callCapacityVideo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "callCapacityRoomSuffix": "  ·  Room: {count} people",
+  "@callCapacityRoomSuffix": {
+    "description": "Appended to the call capacity line; keep the leading spaces.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "callTileConnecting": "connecting…",
+  "callStateIncoming": "Incoming call…",
+  "callStateRinging": "Ringing…",
+  "callStateConnecting": "Connecting…",
+  "callStateConnected": "Connected",
+  "callUnmute": "Unmute microphone",
+  "callMute": "Mute microphone",
+  "callSpeakerOff": "Turn off speaker (use earpiece)",
+  "callSpeakerOn": "Turn on speaker",
+  "callHangup": "End call",
+  "callCameraOff": "Turn off camera (audio continues)",
+  "callCameraOn": "Turn on camera",
+  "callFlipCamera": "Switch front/back camera",
+  "callIncomingVoice": "Incoming voice call",
+  "callIncomingVideo": "Incoming video call",
+  "callAccept": "Accept",
+  "callDecline": "Decline",
+  "callRecordableNotice": "The other person can record this call",
+  "@callRecordableNotice": {
+    "description": "CONTRACT-HONESTY: a live call CAN be recorded by the other side. Never imply it can't."
+  },
+  "callAudioCaveat": "Screen protection blocks the picture, NOT the audio",
+  "@callAudioCaveat": {
+    "description": "Device test: FLAG_SECURE blacks out video but audio can still be recorded. Keep this caveat explicit."
+  },
+  "wipeScreenTitle": "Session ended",
+  "wipeStamp": "FILE CLOSED",
+  "wipeTitleClosed": "Room closed",
+  "wipeDetailEnded": "The conversation ended; the data the app controls has been cleared.",
+  "@wipeDetailEnded": {
+    "description": "Honesty: only data the app controls is cleared."
+  },
+  "wipeDetailServerClosed": "The server closed the room; its data has been cleared.",
+  "wipeTitleWiped": "Room deleted",
+  "wipeDetailWiped": "The room and its temporary data were deleted.",
+  "wipeTitleDefault": "Room ended",
+  "wipeDetailDefault": "Data cleared.",
+  "wipeSectionSummary": "Cleanup summary",
+  "wipeRowMessages": "Messages",
+  "wipeRowMessagesDetail": "Removed from this device",
+  "wipeRowKeys": "Keys",
+  "wipeRowKeysDetail": "Discarded",
+  "wipeRowMedia": "View-once photos",
+  "wipeRowMediaDetail": "Deleted from the server",
+  "wipeBannerLabel": "Nothing is held for later",
+  "wipeBannerSub": "Messages aren't kept after the connection closes. To talk again, create a new room.",
+  "wipeHonestyNote": "The data the app controls has been cleared. Not covered: device backups, screenshots taken by the other person with another device, and physical forensics.",
+  "@wipeHonestyNote": {
+    "description": "Honesty line (PRODUCT_BRIEF §4): state the limits explicitly."
+  },
+  "safetyTitle": "Security verification",
+  "safetyBannerLabel": "Verify identities",
+  "safetyBannerSub": "The session is encrypted. Verifying confirms that no one is sitting between you and the other person.",
+  "safetyInstructions": "Compare this code with the other person over a separate channel (in person, by phone, or another app).",
+  "safetySameOnBoth": "Both devices should show the same number.",
+  "safetyHonestyNote": "If you skip verification, the session is still encrypted, but you can't be sure no one is intercepting it (a man-in-the-middle attack).",
+  "@safetyHonestyNote": {
+    "description": "Honesty line: unverified sessions are not MITM-proof."
+  },
+  "safetyMarkVerified": "They match, mark as verified",
+  "joinTitle": "Join room",
+  "joinHeading": "Join a secure room",
+  "joinIntro": "Enter the invite code the room owner shared with you.",
+  "joinSectionToken": "Invite code",
+  "joinPaste": "Paste",
+  "joinErrorEmpty": "Enter the invite code.",
+  "joinErrorPrefix": "Invite codes start with “tg_”. Check the code and try again.",
+  "joinGatewayTitle": "How your code is used",
+  "joinGatewayBody": "Your invite code is only used to let you into this room.",
+  "joinHonestyNote": "The code isn't stored, logged, or shared.",
+  "joinButton": "Enter secure room",
+  "approvalWantsToJoin": "Wants to join",
+  "approvalFingerprint": "Key fingerprint",
+  "approvalCompare": "Before approving, compare this value with the person over a SEPARATE channel (phone, in person). If it doesn't match, don't approve — the invite may have fallen into someone else's hands.",
+  "@approvalCompare": {
+    "description": "Security: the out-of-band fingerprint check is the owner's only defence against a leaked invite."
+  },
+  "approvalApprove": "Approve",
+  "approvalReject": "Reject",
+  "approvalBannerOne": "One person wants to join the room",
+  "approvalBannerMany": "{count} people want to join the room",
+  "@approvalBannerMany": {
+    "description": "Only used for count >= 2.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "approvalReview": "Review and decide",
+  "identityChangedTitle": "Security key changed",
+  "identityChangedDetail": "This person's security key has changed. Compare and verify the safety number again before continuing.",
+  "identityChangedNote": "Sending is paused until you verify. This protects you if someone is trying to intercept the conversation.",
+  "identityChangedReverify": "Verify again",
+  "countdownExpired": "expired",
+  "onboardingNext": "Next",
+  "onboardingBack": "Back",
+  "onboardingIntroTitle": "Private rooms for sensitive conversations",
+  "onboardingIntroBody": "Open a room, invite people with a code, and talk. The room closes and its data is deleted when the owner leaves or the last person leaves.",
+  "onboardingIntroNoAccount": "No account, phone number or email",
+  "onboardingIntroInvite": "Only people with your invite can ask to join",
+  "onboardingIntroApproval": "You approve everyone who joins",
+  "onboardingLimitsTitle": "What it protects, and what it can't",
+  "onboardingLimitsE2ee": "Messages, photos and calls are end-to-end encrypted. Our server passes them along but can't read them.",
+  "onboardingLimitsWipe": "When a room closes, the data the app controls is deleted, on your device and on our server.",
+  "onboardingLimitsScreenshot": "Screenshots and screen recording are blocked on supported devices.",
+  "@onboardingLimitsScreenshot": {
+    "description": "Must keep the 'on supported devices' qualifier."
+  },
+  "onboardingLimitsCannot": "No app can stop someone from photographing their screen with another device. Only share what you'd be comfortable with the other person keeping.",
+  "@onboardingLimitsCannot": {
+    "description": "Honesty line (PRODUCT_BRIEF §4): never claim recording/photographing can be prevented."
+  },
+  "onboardingTermsTitle": "Before you start",
+  "onboardingTermsBody": "Sablekeep is for adults. Don't use it for anything illegal, to harm anyone, or to share child sexual abuse material — we act on reports.",
+  "onboardingTermsLink": "Terms of use",
+  "onboardingPrivacyLink": "Privacy policy",
+  "onboardingAgree": "I'm 18 or older and I agree to the Terms of use and the Privacy policy.",
+  "@onboardingAgree": {
+    "description": "Consent checkbox. Must mention 18+ and both documents."
+  },
+  "onboardingAccept": "Agree and continue",
+  "onboardingLinkFailed": "Couldn't open the page. Visit sablekeep.com from your browser.",
+  "moderationMenuReportBlock": "Report or block",
+  "moderationMenuTooltip": "More options",
+  "moderationLongPressHint": "Press and hold a message to report or block its sender.",
+  "@moderationLongPressHint": {
+    "description": "Shown from the chat menu when there is no single person to act on. Explains the long-press gesture."
+  },
+  "moderationSemanticsHint": "report or block the sender",
+  "@moderationSemanticsHint": {
+    "description": "Screen-reader long-press hint on an incoming message, read as 'double tap and hold to …'."
+  },
+  "moderationReport": "Report",
+  "moderationReportSub": "Email the messages you choose to Sablekeep",
+  "moderationBlock": "Block",
+  "moderationBlockSub": "Hide their messages on this device",
+  "moderationAlreadyBlocked": "Blocked on this device",
+  "moderationRemove": "Remove from room",
+  "moderationRemoveSub": "Disconnect them from this room",
+  "reportTitle": "Report {member}",
+  "@reportTitle": {
+    "placeholders": {
+      "member": {
+        "type": "String"
+      }
+    }
+  },
+  "reportReasonHeading": "Why are you reporting?",
+  "reportReasonSpam": "Spam or scam",
+  "reportReasonHarassment": "Harassment or threats",
+  "reportReasonIllegal": "Illegal content",
+  "reportReasonChildSafety": "Child safety",
+  "reportReasonOther": "Something else",
+  "reportChildSafetyNote": "If a child is in immediate danger, contact local emergency services first.",
+  "reportMessagesHeading": "Messages to include",
+  "reportMessagesEmpty": "No messages from this person on this device. You can still describe what happened below.",
+  "reportMessagesCap": "Only the {count} most recent selected messages are included.",
+  "@reportMessagesCap": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reportMediaFlag": "A note that you flagged their view-once photo is included. The photo itself isn't sent.",
+  "reportNoteLabel": "Add details (optional)",
+  "reportHonesty": "Your email app opens with a draft you can review before sending. It contains only the messages you select. Sablekeep can't read this room.",
+  "@reportHonesty": {
+    "description": "Honesty line: the report is sent by the user from their own email app and contains only what they select. Never claim we can read or delete content on other devices."
+  },
+  "reportSend": "Send report by email",
+  "reportPickReason": "Choose a reason first.",
+  "reportCopiedFallback": "No email app found. The report was copied. Paste it into an email to {email}.",
+  "@reportCopiedFallback": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "blockConfirmTitle": "Block {member}?",
+  "@blockConfirmTitle": {
+    "placeholders": {
+      "member": {
+        "type": "String"
+      }
+    }
+  },
+  "reportAlsoBlockTitle": "Also block {member}?",
+  "@reportAlsoBlockTitle": {
+    "placeholders": {
+      "member": {
+        "type": "String"
+      }
+    }
+  },
+  "blockConfirmBody": "Their messages will be hidden on this device, and they'll be kept out of rooms you create. In this room they can still see what you send until they leave.",
+  "@blockConfirmBody": {
+    "description": "Honesty: blocking is local. The blocked person can still read what you send in the current room."
+  },
+  "blockConfirmBodyOwner": "Their messages will be hidden on this device, and they'll be kept out of rooms you create. In this room they can still see what you send until they leave or you remove them.",
+  "@blockConfirmBodyOwner": {
+    "description": "Owner variant of blockConfirmBody (the owner can also remove the person)."
+  },
+  "blockDone": "{member} is blocked on this device.",
+  "@blockDone": {
+    "placeholders": {
+      "member": {
+        "type": "String"
+      }
+    }
+  },
+  "blockFailed": "Couldn't block this person. Try again.",
+  "removeConfirmTitle": "Remove {member} from this room?",
+  "@removeConfirmTitle": {
+    "placeholders": {
+      "member": {
+        "type": "String"
+      }
+    }
+  },
+  "removeConfirmBody": "They'll be disconnected and would need your approval to come back. Messages they already received stay on their device.",
+  "@removeConfirmBody": {
+    "description": "Honesty: removing cannot delete what the person already received."
+  },
+  "removeConfirmButton": "Remove",
+  "removeDone": "{member} was removed from the room.",
+  "@removeDone": {
+    "placeholders": {
+      "member": {
+        "type": "String"
+      }
+    }
+  },
+  "errorRemoveMemberFailed": "Couldn't remove this person. Try again.",
+  "chatBlockedNotice": "{count, plural, =1{1 person you blocked is in this room. They can still see what you send.} other{{count} people you blocked are in this room. They can still see what you send.}}",
+  "@chatBlockedNotice": {
+    "description": "Slim notice in the chat when someone in the current room is blocked. Must say they can still see what you send.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "commonRetry": "Try again",
+  "errorNetwork": "No connection. Check your internet and try again.",
+  "@errorNetwork": {
+    "description": "Shown when the device could not reach the server at all (offline, DNS or TLS failure)."
+  },
+  "leaveStay": "Stay",
+  "@leaveStay": {
+    "description": "Dismisses the leave confirmation and keeps the user in the room."
+  },
+  "leaveOwnerTitle": "Close the room and leave?",
+  "leaveOwnerBody": "You created this room, so leaving closes it for everyone and its data is deleted from the server. This can't be undone.",
+  "@leaveOwnerBody": {
+    "description": "Owner leave confirmation. Must stay accurate: on the server an owner's leave closes the room for everyone (same as Close room), so there is no 'leave but keep it open' option."
+  },
+  "leaveOwnerConfirm": "Close and leave",
+  "leaveGuestTitle": "Leave the room?",
+  "leaveGuestBody": "The conversation disappears from this screen. The room stays open for the others. To come back, you'd need an invite and the owner's approval again.",
+  "@leaveGuestBody": {
+    "description": "Guest leave confirmation. Do not promise that messages are erased from other devices."
+  },
+  "leaveGuestConfirm": "Leave",
+  "leaveWaitingTitle": "Stop waiting?",
+  "leaveWaitingBody": "You'll leave the waiting room. The owner may still see your request for a few minutes.",
+  "@leaveWaitingBody": {
+    "description": "Shown to a guest still waiting for approval. The server keeps a waiting request until it expires (WAITING_TTL, 10 min by default), so do not claim it is withdrawn."
+  },
+  "leaveWaitingConfirm": "Stop waiting",
+  "leaveRoomButton": "Leave room",
+  "leaveOfflineGuest": "You left on this device, but we couldn't reach the server. Others may still see you in the room for a little while, until the server notices you're gone.",
+  "@leaveOfflineGuest": {
+    "description": "Shown after a guest left while offline. Accurate: the server learns about it only when it notices the dropped connection."
+  },
+  "leaveOfflineOwner": "You left on this device, but we couldn't reach the server, so the room wasn't closed. It stays open for anyone still in it and closes on its own once it's empty.",
+  "@leaveOfflineOwner": {
+    "description": "Shown after the owner left while offline. Accurate: the server only closes an open room automatically once nobody is connected (room lifecycle sweeper). Do not promise an exact time."
+  },
+  "identityErrorTitle": "Your security key couldn't be loaded",
+  "identityErrorBody": "Sablekeep couldn't read your security key from this device's secure storage. This can happen after a system update or a backup restore. Your key has not been changed or replaced. Try again first.",
+  "@identityErrorBody": {
+    "description": "Shown when the stored identity could not be read or decoded. Must not claim data loss; the app never overwrites the key automatically."
+  },
+  "identityResetButton": "Start with a new identity",
+  "identityResetTitle": "Start with a new identity?",
+  "identityResetBody": "This creates a new security key on this device and replaces the old one, which can't be brought back.\n\n• Safety numbers you compare from now on will come from the new key. Someone who remembers your old one will see a different number.\n• People you blocked stay blocked. That list is stored separately.\n\nOnly do this if \"Try again\" keeps failing.",
+  "@identityResetBody": {
+    "description": "Consequences of replacing the identity key. Keep accurate: safety numbers are per room and trust records are keyed by per-room member ids, so do not promise or threaten a cross-room 'key changed' warning. The local block list stores other people's keys and is unaffected."
+  },
+  "identityResetConfirm": "Create new identity",
+  "identityResetFailed": "Couldn't save a new security key either. Restart the app and try again.",
+  "createRoomFailed": "The room wasn't created.",
+  "permCallTitleVoice": "Microphone for calls",
+  "@permCallTitleVoice": {
+    "description": "2.6 Rationale sheet title shown before the system microphone prompt (voice call)."
+  },
+  "permCallTitleVideo": "Camera and microphone for video calls",
+  "@permCallTitleVideo": {
+    "description": "2.6 Rationale sheet title before camera+microphone prompts (video call)."
+  },
+  "permCallBodyVoice": "Sablekeep uses the microphone only while you're in a call. Your voice goes end-to-end encrypted to the people in the call. Sablekeep doesn't record it.",
+  "@permCallBodyVoice": {
+    "description": "2.6 Why the microphone is needed. Honest: only during calls, no recording by the app."
+  },
+  "permCallBodyVideo": "Sablekeep uses the camera and microphone only while you're in a call. Audio and video go end-to-end encrypted to the people in the call. Sablekeep doesn't record them.",
+  "@permCallBodyVideo": {
+    "description": "2.6 Why camera + microphone are needed for video calls."
+  },
+  "permContinue": "Continue",
+  "@permContinue": {
+    "description": "2.6 Rationale sheet button that opens the system permission prompt."
+  },
+  "permNotNow": "Not now",
+  "@permNotNow": {
+    "description": "Dismiss a permission request for now."
+  },
+  "permSettingsTitle": "Turn on access in Settings",
+  "@permSettingsTitle": {
+    "description": "2.6 Sheet title when a permission was permanently denied."
+  },
+  "permSettingsBodyVoice": "Microphone access is off for Sablekeep. To make or answer calls, open Settings, go to Permissions and allow the microphone.",
+  "@permSettingsBodyVoice": {
+    "description": "2.6 Permanently denied microphone: how to fix it."
+  },
+  "permSettingsBodyVideo": "Camera or microphone access is off for Sablekeep. To make or answer video calls, open Settings, go to Permissions and allow both.",
+  "@permSettingsBodyVideo": {
+    "description": "2.6 Permanently denied camera/microphone: how to fix it."
+  },
+  "permOpenSettings": "Open settings",
+  "@permOpenSettings": {
+    "description": "2.6 Opens the system app settings page for Sablekeep."
+  },
+  "callPermissionMissingVoice": "The call didn't start. Calls need microphone access.",
+  "@callPermissionMissingVoice": {
+    "description": "2.6 Snackbar: outgoing voice call not started because permission is missing."
+  },
+  "callPermissionMissingVideo": "The call didn't start. Video calls need camera and microphone access.",
+  "@callPermissionMissingVideo": {
+    "description": "2.6 Snackbar: outgoing video call not started because permission is missing."
+  },
+  "callAnswerNoPermission": "You declined the call because microphone or camera access is off.",
+  "@callAnswerNoPermission": {
+    "description": "2.6 Snackbar: incoming call was declined because the needed permission was not granted."
+  },
+  "notifyPromptTitle": "Notifications",
+  "@notifyPromptTitle": {
+    "description": "2.6 One-time lobby card title asking for notification permission."
+  },
+  "notifyPromptBody": "Get notified about new messages and calls while Sablekeep is in the background.",
+  "@notifyPromptBody": {
+    "description": "2.6 Lobby card body (rationale for notification permission)."
+  },
+  "notifyPromptPrivacy": "Notifications never show who wrote or what was said.",
+  "@notifyPromptPrivacy": {
+    "description": "2.6 Honest detail: local notifications are content-free."
+  },
+  "notifyPromptAllow": "Allow",
+  "@notifyPromptAllow": {
+    "description": "2.6 Lobby card button that opens the Android notification permission prompt."
+  },
+  "settingsTitle": "Settings",
+  "@settingsTitle": {
+    "description": "3.10 Settings / About / Legal screen title."
+  },
+  "settingsOpen": "Settings and about",
+  "@settingsOpen": {
+    "description": "Tooltip / accessibility label of the home screen settings button."
+  },
+  "settingsSectionLegal": "Privacy and legal",
+  "@settingsSectionLegal": {
+    "description": "Settings section label."
+  },
+  "settingsPrivacy": "Privacy policy",
+  "settingsTerms": "Terms of use",
+  "settingsChildSafety": "Child safety standards",
+  "settingsSectionDiagnostics": "Diagnostics",
+  "@settingsSectionDiagnostics": {
+    "description": "Settings section label for the optional error counter."
+  },
+  "settingsDiagnosticsToggle": "Send error counts",
+  "@settingsDiagnosticsToggle": {
+    "description": "2.8 Switch label. Default OFF."
+  },
+  "settingsDiagnosticsBody": "Off by default. If you turn this on, Sablekeep sends the types of errors that happened (for example \"FormatException\") and the app version. It never sends messages, contacts or IDs, and your IP address isn't stored.",
+  "@settingsDiagnosticsBody": {
+    "description": "2.8 Plain explanation of the optional error counter. Must match the server contract (appVersion, platform, counts of error type names) and storage (in-memory aggregate, IP only in rate-limit memory)."
+  },
+  "settingsSectionHelp": "Help",
+  "@settingsSectionHelp": {
+    "description": "Settings section label."
+  },
+  "settingsReportProblem": "Report a problem",
+  "settingsReportProblemDetail": "Opens an email draft. You read it before sending.",
+  "settingsRate": "Rate on Google Play",
+  "settingsSectionAbout": "About",
+  "@settingsSectionAbout": {
+    "description": "Settings section label."
+  },
+  "settingsVersion": "Version",
+  "settingsLicenses": "Open-source licenses",
+  "settingsFooter": "Sablekeep has no accounts. These settings are stored only on this device.",
+  "settingsEmailCopied": "No email app found. The address was copied: {email}",
+  "@settingsEmailCopied": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsStoreFailed": "Couldn't open Google Play.",
+  "problemReportSubject": "Sablekeep problem report",
+  "@problemReportSubject": {
+    "description": "Subject of the problem report email draft."
+  },
+  "problemReportBody": "What happened?\n\n\nWhat did you expect instead?\n\n\n---\nApp version: {version}\nPlease don't include message content or invite codes.",
+  "@problemReportBody": {
+    "description": "Body template of the problem report email draft. Contains only the app version; no IDs.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "@onboardingIntroBody": {
+    "description": "Onboarding intro. Accurate lifecycle: the server closes the room when the OWNER leaves (owner leave == close) and when the last person leaves."
+  },
+  "@createRoomMembersHelp": {
+    "description": "Create room: member count help. Server cap ROOM_MAX_MEMBERS=100; owner leaving closes the room for everyone."
+  },
+  "createRoomMembersMaxError": "A room can have at most {max} people (including you).",
+  "@createRoomMembersMaxError": {
+    "description": "Create room: entered member count above the server cap.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  }
+}

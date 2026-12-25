@@ -1,0 +1,18 @@
+packages:
+  - "packages/*"
+# apps/mobile (Flutter) ve apps/web (Next.js) ayrı tooling — workspace dışı.
+
+# DİKKAT: bu blok package.json > pnpm.overrides ile BİREBİR aynı kalmalı.
+# pnpm 9 (packageManager pini) package.json'ı okur, pnpm 10+ burayı okur.
+# İkisinin ayrışmadığını `pnpm check:overrides` doğrular (CI'da zorunlu adım).
+overrides:
+  "fast-uri@>=3.0.0 <3.1.5": "^3.1.6"
+  "fast-xml-parser@<5.10.1": "^5.11.0"
+  "fastify@<5.12.1": "^5.12.5"
+  "vite@<6.4.3": "^6.4.3"
+  "postcss@<8.5.23": "^8.5.26"
+  "nanoid@<3.3.18": "^3.3.18"
+  "brace-expansion@<1.1.18": "^1.1.18"
+  "brace-expansion@>=2.0.0 <2.0.3": "^2.0.3"
+  "js-yaml@<4.3.2": "^4.3.2"
+  "browserslist@<=4.28.6": "^4.28.7"

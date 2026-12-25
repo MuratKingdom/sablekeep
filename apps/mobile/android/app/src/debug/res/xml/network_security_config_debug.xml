@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DEBUG-ONLY ağ güvenliği (LOCAL PILOT). YALNIZ debug build'e uygulanır (src/debug).
+     Release/pilot müşteri APK'sı DAİMA src/main'deki strict config'i kullanır
+     (cleartextTrafficPermitted="false"). Bu dosya release'e ASLA girmez.
+
+     Amaç: iki gerçek cihazın laptop'taki local-pilot-server'a http/ws (cleartext) ile
+     bağlanabilmesi — `adb reverse tcp:3000/3001` ile 127.0.0.1, veya aynı Wi-Fi'de LAN IP.
+     Uygulama seviyesinde ayrıca `AppConfig.isLocalPilot` (kDebugMode + TG_LOCAL_PILOT) kapısı var;
+     production build'de cleartext hem native hem uygulama katmanında reddedilir. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

@@ -1,0 +1,59 @@
+:root {
+  --paper: #FAF9F7;
+  --paper-alt: #F1EEE9;
+  --hairline: #E0DAD1;
+  --ink: #1A1714;
+  --ink-muted: #57504A;
+  --brand: #8C1420;
+  --brand-wash: #F6E6E7;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap { max-width: 520px; margin: 0 auto; padding: 32px 20px 56px; }
+
+.brand { display: flex; align-items: center; gap: 14px; margin-bottom: 32px; }
+.mark {
+  width: 48px; height: 48px; border-radius: 12px; background: var(--brand-wash);
+  display: grid; place-items: center; flex: 0 0 auto;
+}
+.mark svg { width: 24px; height: 24px; fill: var(--brand); }
+.name { font-weight: 700; font-size: 18px; }
+.sub { color: var(--ink-muted); font-size: 14px; }
+
+h1 { font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 10px; }
+.lead { color: var(--ink-muted); margin: 0 0 24px; }
+
+.btn {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 0 20px; margin-bottom: 12px;
+  border-radius: 12px; border: 1px solid var(--hairline); background: #fff;
+  color: var(--ink); font: inherit; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.btn.primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+.btn:focus-visible { outline: 3px solid var(--brand); outline-offset: 2px; }
+.btn.small { min-height: 48px; margin: 12px 0 0; }
+
+.card {
+  margin-top: 20px; padding: 18px; border-radius: 14px;
+  border: 1px solid var(--hairline); background: var(--paper-alt);
+}
+.label { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-muted); }
+.code {
+  display: block; margin-top: 8px; padding: 12px; border-radius: 10px; background: #fff;
+  font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 15px;
+  word-break: break-all;
+}
+.note { font-size: 13px; color: var(--ink-muted); margin: 12px 0 0; }
+.honesty { font-size: 13px; color: var(--ink-muted); margin-top: 28px; }
+
+.hidden { display: none; }

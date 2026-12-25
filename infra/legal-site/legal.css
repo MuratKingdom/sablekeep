@@ -1,0 +1,172 @@
+/* Sablekeep legal pages — same tokens and visual language as infra/join-page/join.css.
+   One shared file, no inline styles or scripts (strict CSP: style-src 'self', no script-src).
+   To hide the draft banner on every page at once, add:  .draft-banner { display: none; }
+   (Before go-live, delete the banner blocks from the HTML instead.) */
+
+:root {
+  --paper: #FAF9F7;
+  --paper-alt: #F1EEE9;
+  --hairline: #E0DAD1;
+  --ink: #1A1714;
+  --ink-muted: #57504A;
+  --brand: #8C1420;
+  --brand-wash: #F6E6E7;
+  --ph-bg: #FFE99A;
+  --ph-ink: #4A3800;
+  --ph-edge: #C9A400;
+  --radius: 12px;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-wrap: break-word;
+}
+
+.wrap { max-width: 760px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+
+a { color: var(--brand); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, .table-wrap:focus-visible {
+  outline: 3px solid var(--brand); outline-offset: 2px; border-radius: 4px;
+}
+
+.skip {
+  position: absolute; left: 12px; top: -48px; z-index: 10;
+  padding: 10px 14px; border-radius: 10px; background: var(--ink); color: #fff; font-weight: 600;
+}
+.skip:focus { top: 12px; }
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+header.site { background: var(--paper); border-bottom: 1px solid var(--hairline); }
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 12px; }
+.brand { display: flex; align-items: center; gap: 14px; color: var(--ink); text-decoration: none; min-width: 0; }
+.mark {
+  width: 44px; height: 44px; border-radius: var(--radius); background: var(--brand-wash);
+  display: grid; place-items: center; flex: 0 0 auto;
+}
+.mark svg { width: 22px; height: 22px; fill: var(--brand); }
+.name { display: block; font-weight: 700; font-size: 18px; line-height: 1.2; }
+.sub { display: block; color: var(--ink-muted); font-size: 13px; line-height: 1.3; }
+
+.lang {
+  flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px;
+  border: 1px solid var(--hairline); border-radius: var(--radius); background: #fff;
+  color: var(--ink); font-weight: 600; font-size: 14px; text-decoration: none;
+}
+.lang:hover { border-color: var(--ink-muted); }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 4px 18px; padding-bottom: 12px; font-size: 14px; }
+.tabs a { color: var(--ink-muted); text-decoration: none; font-weight: 600; padding: 6px 0; border-bottom: 2px solid transparent; }
+.tabs a:hover { color: var(--ink); }
+.tabs a[aria-current="page"] { color: var(--brand); border-bottom-color: var(--brand); }
+
+/* ── Draft banner (remove before go-live) ───────────────────────────────── */
+.draft-banner {
+  margin: 24px 0 8px; padding: 14px 16px; border-radius: var(--radius);
+  border: 1px solid var(--brand); background: var(--brand-wash); color: var(--ink); font-size: 14px;
+}
+
+/* ── Document ───────────────────────────────────────────────────────────── */
+.doc { padding-top: 16px; padding-bottom: 48px; }
+.doc h1 { font-size: 30px; line-height: 1.2; letter-spacing: -0.01em; margin: 24px 0 6px; }
+.doc .meta { color: var(--ink-muted); font-size: 14px; margin: 0 0 24px; }
+.doc h2 {
+  font-size: 21px; line-height: 1.3; margin: 44px 0 12px; padding-top: 16px;
+  border-top: 1px solid var(--hairline); scroll-margin-top: 16px;
+}
+.doc h3 { font-size: 17px; line-height: 1.35; margin: 28px 0 8px; }
+.doc p, .doc ul, .doc ol { margin: 0 0 14px; }
+.doc ul, .doc ol { padding-left: 22px; }
+.doc li { margin-bottom: 8px; }
+.doc li > ul, .doc li > ol { margin-top: 8px; }
+.doc li > p { margin-bottom: 8px; }
+.doc code {
+  font-family: var(--mono); font-size: 0.9em; padding: 1px 5px; border-radius: 6px;
+  background: var(--paper-alt); word-break: break-all;
+}
+
+.toc {
+  margin: 0 0 8px; padding: 16px 18px; border-radius: 14px;
+  border: 1px solid var(--hairline); background: var(--paper-alt);
+}
+.doc .toc-h {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink-muted); margin: 0 0 8px; padding: 0; border: 0;
+}
+.toc ol { list-style: none; padding: 0; margin: 0; columns: 2 240px; column-gap: 24px; font-size: 14px; }
+.toc li { margin: 0 0 6px; break-inside: avoid; }
+.toc a { text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+
+.callout {
+  padding: 14px 16px; border-left: 4px solid var(--brand); border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--paper-alt); color: var(--ink);
+}
+.callout p:last-child { margin-bottom: 0; }
+
+/* Tables scroll inside their own box so the page never scrolls sideways. */
+.table-wrap {
+  margin: 0 0 18px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--hairline); border-radius: var(--radius); background: #fff;
+}
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; line-height: 1.5; }
+th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--hairline); }
+thead th {
+  background: var(--paper-alt); font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--ink-muted);
+}
+tbody tr:last-child td { border-bottom: 0; }
+
+/* ── Placeholders the developer must fill, and open checks ──────────────── */
+mark.ph {
+  background: var(--ph-bg); color: var(--ph-ink); font-family: var(--mono); font-size: 0.86em;
+  padding: 1px 5px; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--ph-edge);
+  word-break: break-word;
+}
+mark.verify {
+  background: var(--brand-wash); color: var(--brand); font-size: 0.86em; font-weight: 600;
+  padding: 1px 5px; border-radius: 5px; box-shadow: inset 0 0 0 1px var(--brand);
+}
+
+/* ── Index page ─────────────────────────────────────────────────────────── */
+.lead { color: var(--ink-muted); margin: 0 0 24px; }
+.cards { list-style: none; padding: 0; margin: 0 0 28px; display: grid; gap: 12px; }
+.cards a {
+  display: block; padding: 16px 18px; border: 1px solid var(--hairline); border-radius: 14px;
+  background: #fff; color: var(--ink); text-decoration: none;
+}
+.cards a:hover { border-color: var(--ink-muted); }
+.cards strong { display: block; font-size: 16px; }
+.cards span { display: block; color: var(--ink-muted); font-size: 14px; margin-top: 2px; }
+.doc h2.label {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--ink-muted); margin: 28px 0 10px; padding: 0; border: 0;
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+.totop { margin-top: 32px; font-size: 14px; }
+.foot { border-top: 1px solid var(--hairline); padding-top: 16px; padding-bottom: 40px; color: var(--ink-muted); font-size: 13px; }
+
+@media (max-width: 480px) {
+  .doc h1 { font-size: 25px; }
+  .doc h2 { font-size: 19px; }
+  .sub { display: none; }
+}
+
+@media print {
+  header.site .tabs, .lang, .skip, .toc, .totop { display: none; }
+  body { background: #fff; }
+  .table-wrap { overflow: visible; border: 0; }
+  table { min-width: 0; }
+}

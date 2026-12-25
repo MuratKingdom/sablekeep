@@ -1,0 +1,20 @@
+# TokenGate — release imzalama yapılandırması ÖRNEĞİ.
+#
+# Bu dosyayı `android/key.properties` olarak KOPYALAYIN ve gerçek değerlerle doldurun.
+# GERÇEK `key.properties` ve keystore (*.jks) ASLA commitlenmez (android/.gitignore engeller).
+#
+# ── Keystore yoksa oluşturma (bir kez) ──
+#   keytool -genkey -v -keystore tokengate-pilot.jks \
+#     -keyalg RSA -keysize 2048 -validity 10000 -alias tokengate
+#
+#   (keytool, JDK ile gelir. Android Studio'nun JDK'sı:
+#    "<AndroidStudio>/jbr/bin/keytool" yolunda bulunur.)
+#
+# Üretilen tokengate-pilot.jks dosyasını GÜVENLİ bir yerde saklayın; kaybolursa
+# aynı applicationId ile güncelleme yayınlanamaz.
+
+storePassword=DEĞİŞTİR_keystore_parolası
+keyPassword=DEĞİŞTİR_anahtar_parolası
+keyAlias=tokengate
+# storeFile: key.properties dosyasına göre veya mutlak yol. Örn:
+storeFile=tokengate-pilot.jks

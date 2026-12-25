@@ -1,0 +1,48 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*
+!.env.example
+*.log
+.DS_Store
+# Asla commit edilmez: secret, key, pepper
+secrets/
+*.pem
+# Android/mobil imza materyali — ASLA commit veya dağıtım arşivine girmez (C2)
+*.jks
+*.keystore
+key.properties
+local.properties
+
+# ---- Flutter / Dart build artefaktları (büyük/üretilmiş; commit edilmez) ----
+build/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+*.apk
+*.aab
+*.ipa
+# Android Gradle
+.gradle/
+apps/mobile/android/.gradle/
+apps/mobile/android/app/debug/
+apps/mobile/android/app/profile/
+apps/mobile/android/app/release/
+# ---- TypeScript / test artefaktları ----
+*.tsbuildinfo
+coverage/
+.turbo/
+# ---- IDE ----
+.idea/
+.vscode/
+*.iml
+# ---- Debug sembol/symbolication (release obfuscation çıktısı) ----
+debug-info/
+
+# ---- Render edilen coturn yapılandırması (SIR İÇERİR) ----
+# Şablon depoda: infra/coturn/turnserver.prod.conf.template
+# Çıktı sunucuda üretilir: bash infra/deploy/render-turn-conf.sh (600 izin).
+# static-auth-secret bu dosyada durur — ASLA commit edilmez.
+infra/coturn/turnserver.prod.conf

@@ -1,0 +1,107 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: typecheck + test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v5
+
+      # packageManager alanındaki pnpm sürümü kullanılır (şu an pnpm@9).
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+
+      # --frozen-lockfile: lockfile ile package.json uyuşmazsa CI kırmızı olur.
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+
+      # Override'lar package.json ve pnpm-workspace.yaml'da ikiz duruyor;
+      # ayrışırlarsa pnpm sürümü değiştiği gün sessizce düşerler.
+      - name: Override senkron kontrolü
+        run: pnpm check:overrides
+
+      - name: Typecheck
+        run: pnpm -r typecheck
+
+      - name: Test
+        run: pnpm -r test
+
+  audit:
+    name: dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      # Dev ağacındaki zafiyetler de geliştirici makinesine ve bu runner'a karşı
+      # sömürülebilir; eşik "moderate" ve üzerinde.
+      #
+      # continue-on-error: moderate eşiği BİLEREK bloklamıyor. Yeni bir advisory,
+      # o PR ile hiç ilgisi olmasa da her dalı kırmızıya çevirirdi. Sonuç iş
+      # özetine yazılır; görünür kalır ama merge'i durdurmaz.
+      #
+      # high ve üzeri AYRI ve BLOKLAYICI bir adımda (aşağıda) denetlenir:
+      # "kimsenin okumadığı bir özet" tek kanal olarak kalmasın.
+      - name: pnpm audit
+        id: audit
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          pnpm audit --audit-level moderate 2>&1 | tee audit.log
+
+      - name: Sonucu iş özetine yaz
+        if: always()
+        run: |
+          if [ "${{ steps.audit.outcome }}" = "success" ]; then
+            echo "### ✅ pnpm audit temiz (moderate ve üzeri: 0)" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "### ⚠️ pnpm audit zafiyet buldu (moderate eşiği merge'i engellemez)" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            tail -60 audit.log >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # BLOKLAYICI kapı: high/critical bir advisory merge'i durdurur.
+      # Özet adımından SONRA çalışır ki moderate çıktısı her hâlükârda yazılsın.
+      - name: pnpm audit (high ve üzeri — bloklayıcı)
+        run: |
+          set -o pipefail
+          pnpm audit --audit-level high 2>&1 | tee audit-high.log
+
+      - name: High bulgusunu iş özetine yaz
+        if: failure()
+        run: |
+          echo "### ⛔ pnpm audit high/critical zafiyet buldu — merge engellendi" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          tail -60 audit-high.log >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"

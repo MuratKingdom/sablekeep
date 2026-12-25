@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- TokenGate brand oxblood — adaptive launcher icon background (Swiss Vault) -->
+    <color name="ic_launcher_background">#8C1420</color>
+    <!-- Splash zemini: sabit "paper" — cihaz gece temasına bağlı kalmadan home ile geçiş -->
+    <color name="tg_splash_bg">#FAF9F7</color>
+</resources>

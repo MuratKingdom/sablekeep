@@ -1,0 +1,77 @@
+name: tokengate_mobile
+description: Sablekeep — Zero-Trace güvenli görüşme odası mobil MVP kabuğu.
+publish_to: "none"
+# versionName+versionCode → Android. 3.12: ilk mağaza sürümü semver 1.0.0; build numarası
+# her yüklemede artar. Uygulama içi sürüm metni TG_APP_VERSION dart-define'ından (kAppVersion).
+version: 1.0.0+18
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # G1 — çoklu dil (EN varsayılan + TR). gen-l10n, lib/l10n/*.arb'den üretir.
+  flutter_localizations:
+    sdk: flutter
+  intl: any
+  # Gerçek E2EE (pure Dart, vetted): X25519 + XChaCha20-Poly1305. Custom crypto YOK.
+  cryptography: ^2.7.0
+  # Faz 6.6 — gerçek transport: REST (http) + WebSocket (web_socket_channel).
+  http: ^1.6.0
+  web_socket_channel: ^3.0.0
+  # V2 — 1:1 sesli/görüntülü çağrı. WebRTC DTLS-SRTP (E2EE medya). Custom crypto YOK
+  # (invariant #9): şifreleme WebRTC/OS stack'inden. Yalnız concrete RtcEngine impl'i
+  # (flutter_webrtc_rtc_engine.dart) bu pakete bağımlıdır; controller/signaling/testler değil.
+  flutter_webrtc: ^1.5.2
+  # Faz 6.13 — view-once medya GÖNDERME: galeri görüntü seçimi. requestFullMetadata:false
+  # + zorunlu EXIF strip (media_seal, H10) ile metadata sızıntısı kapalı.
+  image_picker: ^1.1.2
+  # Faz 6.15b — davet QR gösterimi (saf Dart, native kod yok). QR içeriği deep link
+  # (tokengate://join?t=...) taşır; sistem kamerası taratınca otomatik katılım.
+  qr_flutter: ^4.1.0
+  flutter_secure_storage: ^10.3.1
+  # Faz 6.25 — ARKA PLAN TESLİMİ (FCM YOK, bilinçli karar).
+  # Push kullanılsaydı Google "kime ne zaman mesaj geldiğini" görürdü; bu, sunucunun
+  # içeriği göremediği bir üründe metadata sızıntısıdır ve çekirdek vaadi deler.
+  # Bunun yerine soketi canlı tutan bir ön-plan servisi + YEREL bildirim kullanılır:
+  # hiçbir üçüncü taraf devrede değildir. Bedeli dürüstçe: kalıcı bir bildirim satırı.
+  flutter_local_notifications: ^18.0.1
+  # 4.15 — mağaza değerlendirme isteği (sahip onaylı). Android'de Google Play In-App Review
+  # API'sidir: analitik/çökme SDK'sı DEĞİL; uygulama hiçbir veri göndermez, puanı Play
+  # kendi arayüzünde alır. Yalnız başarılı bir oturumdan sonra, 90 günde en fazla bir kez
+  # (ReviewPolicy). Geçişli olarak url_launcher gelir (yalnız mağaza sayfası açmak için).
+  in_app_review: ^2.0.12
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  generate: true # gen-l10n (l10n.yaml)
+  # Faz 6.20 — "Swiss Vault" tasarım dili tipografisi (IBM Plex, OFL-1.1).
+  # Fontlar BUNDLE edilir, runtime'da indirilmez: google_fonts paketi her açılışta
+  # fonts.gstatic.com'a istek atar — zero-trace bir üründe bu bir metadata sızıntısıdır.
+  fonts:
+    - family: PlexSans # gövde — variable (wght ekseni FontVariation ile sürülür)
+      fonts:
+        - asset: assets/fonts/IBMPlexSans-Variable.ttf
+    - family: PlexCondensed # display/başlık — damgalanmış evrak otoritesi
+      fonts:
+        - asset: assets/fonts/IBMPlexSansCondensed-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/IBMPlexSansCondensed-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/IBMPlexSansCondensed-Bold.ttf
+          weight: 700
+    - family: PlexMono # kripto materyali: token, safety number, geri sayım
+      fonts:
+        - asset: assets/fonts/IBMPlexMono-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/IBMPlexMono-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/IBMPlexMono-SemiBold.ttf
+          weight: 600

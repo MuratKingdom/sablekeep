@@ -1,0 +1,36 @@
+# TokenGate — Docker build context exclusions (H1 / C2 defense-in-depth).
+# Amaç: mobil imza keystore'u ve sırların HİÇBİR sunucu imaj katmanına
+# gömülmemesi. Bu dosya, Dockerfile içindeki scoped COPY'lere ek olarak
+# ikinci savunma katmanıdır: build context'e bu dosyalar hiç girmez.
+
+# --- Mobil uygulama: sunucu imajlarının HİÇBİRİ buna ihtiyaç duymaz ---
+apps/mobile/**
+
+# --- İmza anahtarı / keystore materyali (ASLA imaja girmez) ---
+**/*.jks
+**/*.keystore
+**/key.properties
+**/local.properties
+
+# --- Sırlar ---
+**/.env
+**/.env.*
+!**/.env.example
+
+# --- Türetilmiş / kurulum çıktıları (imaj içinde yeniden üretilir) ---
+node_modules
+**/node_modules
+dist
+**/dist
+build
+**/build
+.dart_tool
+**/.dart_tool
+.gradle
+**/.gradle
+
+# --- VCS / IDE / geçici ---
+.git
+.gitignore
+**/*.log
+.DS_Store

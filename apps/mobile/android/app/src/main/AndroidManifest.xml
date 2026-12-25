@@ -1,0 +1,109 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- V2 1:1 sesli/görüntülü çağrı (WebRTC DTLS-SRTP E2EE). Yalnız çağrı için gerekli
+         izinler; medya uçtan uca şifreli, sunucu/TURN plaintext göremez. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Faz 6.25: YEREL bildirim (Android 13+ çalışma zamanı izni ister).
+         FCM/push YOK — bildirim tamamen cihazda, canlı soketten gelen olaydan üretilir;
+         hiçbir üçüncü taraf "kime ne zaman mesaj geldiğini" görmez. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <!-- Faz 6.26: ön-plan servisi — oturum açıkken süreci canlı tutar.
+         specialUse seçildi çünkü yaptığı iş "uçtan uca şifreli bağlantıyı ayakta tutmak";
+         dataSync tipi Android 15'te günlük 6 saatle sınırlıdır ve mesajlaşma oturumunu
+         sessizce keserdi. GOOGLE PLAY: specialUse VE microphone/camera tipleri Play
+         Console'da gerekçe + demo videosuyla beyan edilmelidir (AUDIT_2026-10-05 B5).
+         Çağrı sırasında servis microphone/camera tipine geçer (KeepAliveService): Android 11+
+         aksi halde arka plandaki çağrının sesini/görüntüsünü keser. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA"/>
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
+    <!-- WebRTC ses yönlendirmesi için gerekli. -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <!-- WebRTC NetworkMonitor ağ durumunu sorgular; olmadan getActiveNetworkInfo()
+         SecurityException atar ve native katman SIGABRT ile çöker (çağrı başlatınca). -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+
+    <!-- 2026-09-01: uygulama verisi OS yedeğine GİRMEZ. Güvenli depoda uzun ömürlü
+         kimlik tohumları ve peer güven kayıtları var; içerik çözülemez hâlde gitse bile
+         "kiminle ne zaman görüşüldü" metadata'sı buluta çıkmamalı. Üç kapı:
+         allowBackup=false + Android 12+ kuralları + Android 11 ve öncesi kuralları. -->
+    <application
+        android:label="Sablekeep"
+        android:name="${applicationName}"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher">
+        <service
+            android:name=".KeepAliveService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse|microphone|camera">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keeps the end-to-end encrypted session connection alive while a room is open"/>
+        </service>
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+            <!-- Faz 6.15 — süreli davet linki: sablekeep://join?t=tg_... (TOKEN_LIFECYCLE §7).
+                 Link açılınca token doğrudan join akışına verilir; token loglanmaz.
+                 Marka geçişi: kanonik şema `sablekeep`, `tokengate` yalnız geriye-uyum
+                 için kabul edilir (dolaşımdaki eski QR/davetler kırılmasın diye). -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="sablekeep" android:host="join"/>
+                <data android:scheme="tokengate" android:host="join"/>
+            </intent-filter>
+            <!-- Paylaşılan davet: https://<inviteHost>/#t=tg_... (WhatsApp/SMS/e-postada
+                 tıklanabilir). autoVerify: alan adındaki /.well-known/assetlinks.json uygulamanın
+                 imza parmak iziyle eşleşirse link tarayıcıya sormadan doğrudan uygulamayı açar
+                 (infra/join-page). Kod URL parçasında: web sunucusu onu hiç görmez. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https" android:host="${inviteHost}"/>
+            </intent-filter>
+        </activity>
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+    </application>
+    <!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+    </queries>
+</manifest>

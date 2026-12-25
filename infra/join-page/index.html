@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Sablekeep invite</title>
+<link rel="stylesheet" href="/join.css">
+</head>
+<body>
+<!--
+  Sablekeep davet sayfası — uygulama KURULU DEĞİLSE açılır (kuruluysa Android App Links
+  linki doğrudan uygulamaya verir ve bu sayfa hiç yüklenmez).
+
+  GİZLİLİK:
+   - Davet kodu URL PARÇASINDADIR (#t=…). Tarayıcı parçayı sunucuya GÖNDERMEZ; kod yalnız
+     bu sayfadaki join.js tarafından tarayıcıda okunur ve adres çubuğundan silinir.
+   - Dış kaynak yok (font/CDN/analitik yok), çerez yok, form yok. CSP Caddyfile'da.
+-->
+<main class="wrap">
+  <header class="brand">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-3z"/></svg>
+    </div>
+    <div>
+      <div class="name">Sablekeep</div>
+      <div class="sub" data-i18n="tagline">Private, end-to-end encrypted rooms</div>
+    </div>
+  </header>
+
+  <section id="invite" class="hidden">
+    <h1 data-i18n="title">You've been invited to a private room</h1>
+    <p class="lead" data-i18n="lead">Open the invite in the Sablekeep app. The room owner approves everyone who joins.</p>
+
+    <a id="open" class="btn primary" href="#" data-i18n="open">Open in Sablekeep</a>
+    <a id="store" class="btn" href="https://play.google.com/store/apps/details?id=com.foxroot.sablekeep" rel="noopener noreferrer" data-i18n="store">Get Sablekeep on Google Play</a>
+
+    <div class="card">
+      <div class="label" data-i18n="codeLabel">Invite code</div>
+      <code id="code" class="code"></code>
+      <button id="copy" class="btn small" type="button" data-i18n="copy">Copy code</button>
+      <p class="note" data-i18n="codeNote">If the button doesn't open the app, install Sablekeep, choose "Join with an invite code" and paste this code.</p>
+    </div>
+  </section>
+
+  <section id="missing" class="hidden">
+    <h1 data-i18n="missingTitle">This invite link is incomplete</h1>
+    <p class="lead" data-i18n="missingLead">Ask the person who invited you to send the link again, or enter their invite code in the Sablekeep app.</p>
+    <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.foxroot.sablekeep" rel="noopener noreferrer" data-i18n="store">Get Sablekeep on Google Play</a>
+  </section>
+
+  <p class="honesty" data-i18n="honesty">Your invite code stays in your browser; this page doesn't send it anywhere.</p>
+</main>
+<script src="/join.js"></script>
+</body>
+</html>
